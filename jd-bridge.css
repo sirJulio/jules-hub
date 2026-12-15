@@ -94,3 +94,6 @@ html.jd-s-projects {
 }
 html.jd-s-projects body :is(.brand-name, .mark, h1, h2, h3) { font-family: var(--jd-font) !important; }
 html.jd-s-projects body [class] { border-radius: 0 !important; }
+html.jd-s-projects body :is(.eyebrow, .status, .section-head span, .brand-sub) { font-family: var(--jd-font) !important; letter-spacing: 0 !important; text-transform: none !important; }
+html.jd-s-projects body .eyebrow::before { background: var(--jd-ochre-deep) !important; }
+html.jd-s-projects body .card:hover { transform: none !important; border-color: var(--jd-ochre-deep) !important; }
