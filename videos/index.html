@@ -1,21 +1,56 @@
 <!doctype html>
 <html lang="en-AU">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A small collection of Jules’s favourite videos.">
-<title>Video Shelf | Jules Hub</title>
-<style>
-:root{color-scheme:dark;--bg:#111513;--paper:#1a211e;--ink:#f3f4ed;--mute:#bec9bf;--lime:#d8f17a;--line:#3c4b40}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:57rem;margin:0 auto;padding:clamp(1rem,5vw,4rem)}a{color:var(--lime);text-underline-offset:.23em}a:focus-visible{outline:3px solid var(--lime);outline-offset:4px}header{margin:1.6rem 0 2rem}.eyebrow{font:bold .75rem/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}h1{font-size:clamp(2.5rem,8vw,4.7rem);line-height:1.06;margin:.3rem 0;letter-spacing:-.045em}p{color:var(--mute);margin:.4rem 0}.shelf{list-style:none;padding:0;margin:0;display:grid;gap:1.15rem}.entry{display:grid;grid-template-columns:minmax(11rem,15rem) minmax(0,1fr);gap:1.6rem;align-items:center;padding:clamp(.8rem,3vw,1.7rem);border:1px solid var(--line);background:var(--paper);border-radius:1rem;overflow:hidden}iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:.6rem;background:#090c0a}h2{font-size:clamp(1.45rem,4vw,2.2rem);line-height:1.2;margin:.4rem 0}.watch{display:inline-block;margin-top:.85rem;padding:.5rem .72rem;border:1px solid var(--line);border-radius:.45rem}footer{margin:1.5rem 0 0;color:var(--mute);font-size:.85rem}@media(max-width:540px){.entry{grid-template-columns:1fr;gap:1rem}.info{order:-1}iframe{max-width:17rem;margin-inline:auto}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A small collection of Julio's favourite videos.">
+  <meta name="theme-color" content="#1a1411">
+  <title>Video Shelf | jdunne.au</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,800&display=swap">
+  <link rel="stylesheet" href="/jd.css">
+  <style>
+    .shelf { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--jd-line); }
+    .shelf > li { border-top: 1px solid var(--jd-line); }
+    .entry { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: var(--jd-space-4); align-items: center; padding-block: var(--jd-space-4); }
+    .entry iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: var(--jd-raised); }
+    .entry .num { font-size: var(--jd-step--1); color: var(--jd-muted); margin: 0 0 8px; }
+    .entry h2 { font-size: var(--jd-step-3); }
+    .entry .by { color: var(--jd-muted); margin: 12px 0 20px; }
+    @media (max-width: 640px) { .entry { grid-template-columns: 1fr; gap: var(--jd-space-3); } .entry iframe { max-width: 17rem; } }
+  </style>
 </head>
-<body><main>
-<nav aria-label="Breadcrumb"><a href="/">← Jules Hub</a></nav>
-<header><div class="eyebrow">Jules Hub / Favourites</div><h1>Video Shelf</h1><p>Videos worth coming back to.</p></header>
-<ol class="shelf" aria-label="Favourite videos"><li><article class="entry">
-<iframe src="https://www.youtube-nocookie.com/embed/AWuUrAU_78Q" title="World Land Speed Record Cars (1898–2026), by ArtKiz" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<div class="info"><p class="eyebrow">01 / YouTube Short</p><h2>World Land Speed Record Cars (1898–2026)</h2><p>ArtKiz</p><a class="watch" href="https://www.youtube.com/shorts/AWuUrAU_78Q">Watch on YouTube ↗</a></div>
-</article></li></ol>
-</main></body>
+<body>
+  <nav class="jd-crumbs" aria-label="Breadcrumb">
+    <div class="jd-wrap">
+      <ol><li><a href="/">jdunne.au</a></li><li><span aria-current="page">Video Shelf</span></li></ol>
+      <a class="jd-private-link" href="https://resources.jdunne.au">Private sites</a>
+    </div>
+  </nav>
+
+  <header class="jd-hero jd-hero--short">
+    <svg aria-hidden="true" viewBox="0 0 1280 360" preserveAspectRatio="xMidYMid slice"><ellipse cx="1000" cy="300" rx="120" ry="50" stroke-opacity="0.5"/><ellipse cx="1000" cy="300" rx="210" ry="88" stroke-opacity="0.4"/><ellipse cx="1000" cy="300" rx="300" ry="126" stroke-opacity="0.3"/><ellipse cx="1000" cy="300" rx="390" ry="164" stroke-opacity="0.2"/><ellipse cx="1000" cy="300" rx="480" ry="202" stroke-opacity="0.12"/></svg>
+    <div class="jd-wrap">
+      <h1>Video Shelf</h1>
+      <p class="jd-lede">Videos worth coming back to.</p>
+    </div>
+  </header>
+
+  <main class="jd-wrap" style="padding-block: 40px 0">
+    <ol class="shelf" aria-label="Favourite videos">
+      <li><article class="entry">
+        <iframe src="https://www.youtube-nocookie.com/embed/AWuUrAU_78Q" title="World Land Speed Record Cars (1898–2026), by ArtKiz" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <div>
+          <p class="num">01 · YouTube Short</p>
+          <h2>World Land Speed Record Cars (1898–2026)</h2>
+          <p class="by">ArtKiz</p>
+          <a class="jd-button" href="https://www.youtube.com/shorts/AWuUrAU_78Q">Watch on YouTube ↗</a>
+        </div>
+      </article></li>
+    </ol>
+  </main>
+
+  <footer class="jd-foot"><div class="jd-wrap"><span>Melbourne, Australia</span><a href="/">jdunne.au</a></div></footer>
+</body>
 </html>

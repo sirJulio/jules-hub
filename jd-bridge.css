@@ -1,0 +1,54 @@
+/* jdunne.au "Red Centre" bridge (15 Dec 2026)
+   For the sites that keep their own stylesheets: History, News, Games, Projects, Activities.
+   Each site loads, at the end of its <head>:
+     Archivo from Google Fonts, then https://jdunne.au/jd-bridge.css
+   and puts two classes on <html>: "jd-bridged" plus "jd-s-<site>" (and "jd-day" for reading sites).
+   This file maps each site's own colour names onto the Red Centre tokens and sets the type.
+   The tokens match /jd.css; change both together. */
+
+html.jd-bridged {
+  --jd-ground: #1a1411; --jd-raised: #2a201a; --jd-ink: #f2e7d8; --jd-muted: #c9b8a2;
+  --jd-line: #4a3a2e; --jd-ochre: #e8894f; --jd-ochre-deep: #c8602e; --jd-contour: #d9733d;
+  --jd-font: "Archivo", "Arial", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html.jd-bridged.jd-day {
+  --jd-ground: #f4ece0; --jd-raised: #ebe0cf; --jd-ink: #241a14; --jd-muted: #5e4c3e;
+  --jd-line: #d3c3ad; --jd-ochre: #a4471b; --jd-ochre-deep: #a4471b; --jd-contour: #c8602e;
+  color-scheme: light;
+}
+
+/* Shared type */
+html.jd-bridged body { font-family: var(--jd-font) !important; }
+html.jd-bridged :is(h1, h2, h3) { font-family: var(--jd-font) !important; font-stretch: 112%; overflow-wrap: anywhere; text-wrap: balance; }
+html.jd-bridged h1 { font-weight: 800 !important; font-stretch: 115%; text-transform: uppercase; letter-spacing: -0.02em !important; line-height: 0.95 !important; }
+html.jd-bridged h2 { font-weight: 800; letter-spacing: -0.01em; }
+html.jd-bridged :focus-visible { outline-color: var(--jd-ochre); }
+
+/* History: reading site, sand by day */
+html.jd-s-history {
+  --paper: var(--jd-ground) !important; --bg: var(--jd-ground) !important;
+  --ink: var(--jd-ink) !important; --fg: var(--jd-ink) !important;
+  --muted: var(--jd-muted) !important; --line: var(--jd-line) !important; --rule: var(--jd-line) !important;
+  --accent: var(--jd-ochre) !important; --link: var(--jd-ochre) !important; --panel: var(--jd-raised) !important;
+  --sans: var(--jd-font) !important; --serif: var(--jd-font) !important; --display: var(--jd-font) !important;
+}
+html.jd-s-history :is(.card, .note) { border-radius: 0 !important; }
+html.jd-s-history .card { border-color: var(--jd-line); }
+html.jd-s-history .card:hover, html.jd-s-history .card:focus-visible { border-color: var(--jd-ochre-deep); }
+html.jd-s-history .note { border-left-color: var(--jd-ochre-deep) !important; }
+html.jd-s-history .meta { letter-spacing: 0 !important; }
+/* The form-guide chalkboard keeps its own green board and chalk colours on purpose. */
+html.jd-s-history .board { font-family: var(--jd-font) !important; border-radius: 0 !important; }
+html.jd-s-history .board :is(caption, .name, .call) { font-family: var(--jd-font) !important; font-stretch: 80%; }
+
+/* News: reading site, sand by day */
+html.jd-s-news {
+  --bg: var(--jd-ground) !important; --fg: var(--jd-ink) !important; --mut: var(--jd-muted) !important;
+  --card: var(--jd-raised) !important; --line: var(--jd-line) !important; --acc: var(--jd-ochre) !important;
+  --hi: var(--jd-raised) !important;
+}
+html.jd-s-news :is(.crumbs, nav, .tag, .lab, details.mob) { font-family: var(--jd-font) !important; }
+html.jd-s-news .card { border-radius: 0 !important; }
+html.jd-s-news h3 { border-top-color: var(--jd-ochre-deep) !important; text-transform: uppercase; font-weight: 800; }
+html.jd-s-news nav a.on { border-left-color: var(--jd-ochre-deep); }
