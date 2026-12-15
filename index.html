@@ -3,50 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jules Hub</title>
-  <meta name="description" content="Julio's online front door: his professional site, his project portal, his games and his daily news briefing.">
+  <title>jdunne.au</title>
+  <meta name="description" content="Julio's projects, games, research and daily briefing, from Melbourne.">
+  <meta name="theme-color" content="#1a1411">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,800&display=swap">
+  <link rel="stylesheet" href="/jd.css">
 </head>
 <body>
-  <div class="wrap">
-    <header class="title">
-      <h1>Jules<span>/</span>Hub</h1>
-      <p>Where to find Julio's work online.</p>
-    </header>
+  <nav class="jd-crumbs" aria-label="Breadcrumb">
+    <div class="jd-wrap">
+      <ol><li><span aria-current="page">jdunne.au</span></li></ol>
+      <a class="jd-private-link" href="https://resources.jdunne.au">Private sites</a>
+    </div>
+  </nav>
 
-    <main class="choices">
-      <div class="choice">
-        <span class="eyebrow">Employers and clients</span>
-        <h2>Professional site</h2>
-        <p>Background, experience and the work behind it.</p>
-        <span class="go"><span class="soon">Opening soon</span></span>
-      </div>
+  <header class="jd-hero">
+    <svg aria-hidden="true" viewBox="0 0 1280 520" preserveAspectRatio="xMidYMid slice"><ellipse cx="900" cy="420" rx="120" ry="50" stroke-opacity="0.55"/><ellipse cx="900" cy="420" rx="190" ry="80" stroke-opacity="0.50"/><ellipse cx="900" cy="420" rx="260" ry="110" stroke-opacity="0.45"/><ellipse cx="900" cy="420" rx="330" ry="140" stroke-opacity="0.40"/><ellipse cx="900" cy="420" rx="400" ry="170" stroke-opacity="0.35"/><ellipse cx="900" cy="420" rx="470" ry="200" stroke-opacity="0.30"/><ellipse cx="900" cy="420" rx="540" ry="230" stroke-opacity="0.25"/><ellipse cx="900" cy="420" rx="610" ry="260" stroke-opacity="0.20"/><ellipse cx="900" cy="420" rx="680" ry="290" stroke-opacity="0.15"/></svg>
+    <div class="jd-wrap">
+      <h1 class="jd-big">jdunne<span class="jd-accent">.au</span></h1>
+      <p class="jd-lede">Julio's projects, games, research and daily briefing. Melbourne, by way of Central Australia.</p>
+    </div>
+  </header>
 
-      <a class="choice" href="https://projects.jdunne.au">
-        <span class="eyebrow">Projects</span>
-        <h2>Project portal</h2>
-        <p>Projects, experiments and useful tools I've built.</p>
-        <span class="go"><span>Visit</span><span class="arrow" aria-hidden="true">→</span></span>
-      </a>
+  <main class="jd-wrap" style="padding-block: 40px 0">
+    <ul class="jd-rows">
+        <li><a href="https://projects.jdunne.au"><span class="jd-name">Projects</span><span class="jd-desc">Projects, experiments and tools I've built, and The Commons.</span></a></li>
+        <li><a href="https://activities.jdunne.au"><span class="jd-name">Activities</span><span class="jd-desc">Video analyses and running pieces.</span></a></li>
+        <li><a href="https://history.jdunne.au"><span class="jd-name">History</span><span class="jd-desc">Australian history research, starting with William Buckley.</span></a></li>
+        <li><a href="https://games.jdunne.au"><span class="jd-name">Games</span><span class="jd-desc">Play in the browser, on your own or with friends.</span></a></li>
+        <li><a href="https://news.jdunne.au"><span class="jd-name">News</span><span class="jd-desc">A daily world briefing.</span></a></li>
+        <li><a href="/videos/"><span class="jd-name">Video Shelf</span><span class="jd-desc">Videos worth coming back to.</span></a></li>
+        <li><a href="/physical"><span class="jd-name">Physical</span><span class="jd-desc">Fitness tracking.</span></a></li>
+        <li><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;padding-block:18px"><span class="jd-name" style="color:var(--jd-muted)">Work</span><span class="jd-desc">Resume and work history. Opening soon.</span></div></li>
+    </ul>
 
-      <a class="choice" href="https://games.jdunne.au">
-        <span class="eyebrow">Friends and players</span>
-        <h2>Games</h2>
-        <p>Games to play with friends in the browser, starting with SmukkeGammon.</p>
-        <span class="go"><span>Play</span><span class="arrow" aria-hidden="true">→</span></span>
-      </a>
+    <a class="jd-private" href="https://resources.jdunne.au"><strong>Private sites</strong><span>Calendar, journal, chats and resources. Sign-in needed.</span></a>
+  </main>
 
-      <a class="choice" href="https://news.jdunne.au">
-        <span class="eyebrow">Readers</span>
-        <h2>News</h2>
-        <p>A daily world briefing, with the stories that affect the most people.</p>
-        <span class="go"><span>Read</span><span class="arrow" aria-hidden="true">→</span></span>
-      </a>
-    </main>
-
-    <footer>Melbourne, Australia <span aria-hidden="true"> · </span><a href="/videos/" style="color:inherit;text-decoration:underline;text-underline-offset:.2em">Video Shelf</a></footer>
-  </div>
+  <footer class="jd-foot">
+    <div class="jd-wrap"><span>Melbourne, Australia</span><span>jdunne.au</span></div>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,120 @@
+/* jdunne.au shared look: "Red Centre" (15 Dec 2026)
+   One file every jdunne.au site loads, after its own head tags:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,500;62..125,800&display=swap">
+   <link rel="stylesheet" href="https://jdunne.au/jd.css">
+   Night is the default. Reading pages (history, news, journal) add class="jd-day" to <html>.
+*/
+
+/* 1. Tokens */
+:root {
+  --jd-ground: #1a1411;      /* night sky */
+  --jd-raised: #2a201a;      /* panels, private box */
+  --jd-ink: #f2e7d8;         /* main text */
+  --jd-muted: #c9b8a2;       /* second text, 9:1 on ground */
+  --jd-line: #4a3a2e;        /* rules */
+  --jd-ochre: #e8894f;       /* links, hover, small accents, 6.6:1 */
+  --jd-ochre-deep: #c8602e;  /* thick rules and borders only */
+  --jd-contour: #d9733d;     /* hero contour lines */
+
+  --jd-font: "Archivo", "Arial", system-ui, sans-serif;
+  --jd-display-stretch: 115%; /* wide, for titles and section names */
+  --jd-step--1: 15px;
+  --jd-step-0: 17px;
+  --jd-step-1: 21px;
+  --jd-step-2: 28px;
+  --jd-step-3: 40px;
+  --jd-step-4: clamp(48px, 7vw, 80px);
+  --jd-step-5: clamp(40px, 9.5vw, 128px);
+
+  --jd-space-1: 8px;
+  --jd-space-2: 16px;
+  --jd-space-3: 24px;
+  --jd-space-4: 40px;
+  --jd-space-5: 72px;
+  --jd-space-6: 96px;
+  --jd-width: 1120px;
+  --jd-measure: 66ch;
+  --jd-radius: 0;            /* square corners everywhere */
+  color-scheme: dark;
+}
+:root.jd-day {
+  --jd-ground: #f4ece0;      /* sand paper */
+  --jd-raised: #ebe0cf;
+  --jd-ink: #241a14;
+  --jd-muted: #5e4c3e;
+  --jd-line: #d3c3ad;
+  --jd-ochre: #a4471b;       /* 5.5:1 on sand */
+  --jd-ochre-deep: #a4471b;
+  --jd-contour: #c8602e;
+  color-scheme: light;
+}
+
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--jd-ground);
+  color: var(--jd-ink);
+  font: 400 var(--jd-step-0)/1.55 var(--jd-font);
+}
+a { color: var(--jd-ochre); text-underline-offset: 0.2em; }
+a:hover { color: var(--jd-ink); }
+:focus-visible { outline: 2px solid var(--jd-ochre); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--jd-font); font-stretch: var(--jd-display-stretch); line-height: 1; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+h1 { font-weight: 800; font-size: var(--jd-step-4); text-transform: uppercase; letter-spacing: -0.02em; }
+h2 { font-weight: 800; font-size: var(--jd-step-3); text-transform: uppercase; letter-spacing: -0.01em; }
+h3 { font-weight: 500; font-size: var(--jd-step-2); }
+.jd-wrap { max-width: var(--jd-width); margin: 0 auto; padding-inline: max(var(--jd-space-4), env(safe-area-inset-left)); }
+@media (max-width: 640px) { .jd-wrap { padding-inline: var(--jd-space-3); } }
+
+/* 3. Breadcrumb bar (pattern from the navigation check): jdunne.au › Section › Page */
+.jd-crumbs { border-bottom: 1px solid var(--jd-line); font-size: var(--jd-step--1); font-weight: 500; }
+.jd-crumbs .jd-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--jd-space-2); padding-block: 14px; }
+.jd-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.jd-crumbs li + li::before { content: "›"; margin-right: 6px; color: var(--jd-muted); }
+.jd-crumbs a { color: var(--jd-ink); text-decoration: none; }
+.jd-crumbs [aria-current="page"] { color: var(--jd-muted); }
+.jd-crumbs .jd-private-link { color: var(--jd-ochre); text-decoration: none; }
+
+/* 4. Hero with contour lines (inline SVG of ellipses, aria-hidden) */
+.jd-hero { position: relative; overflow: hidden; border-bottom: 6px solid var(--jd-ochre-deep); }
+.jd-hero > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jd-hero > svg ellipse { fill: none; stroke: var(--jd-contour); stroke-width: 1.5; }
+.jd-hero .jd-wrap { position: relative; padding-block: var(--jd-space-6) var(--jd-space-5); }
+.jd-hero h1.jd-big { font-size: var(--jd-step-5); line-height: 0.86; }
+.jd-hero h1 .jd-accent { color: var(--jd-ochre); }
+.jd-lede { margin: 28px 0 0; max-width: 40ch; font-size: var(--jd-step-1); color: var(--jd-muted); text-wrap: pretty; }
+.jd-hero--short .jd-wrap { padding-block: var(--jd-space-5) var(--jd-space-4); }
+
+/* 5. Row list: the home grid and every section landing. No cards. */
+.jd-rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--jd-line); }
+.jd-rows > li { border-top: 1px solid var(--jd-line); }
+.jd-rows a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px var(--jd-space-3); padding-block: 18px; color: var(--jd-ink); text-decoration: none; }
+.jd-rows .jd-name { font-weight: 800; font-size: var(--jd-step-3); font-stretch: 112%; line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; }
+.jd-rows .jd-desc { color: var(--jd-muted); max-width: 40ch; text-align: right; }
+.jd-rows .jd-meta { display: block; margin-top: 4px; font-size: var(--jd-step--1); color: var(--jd-muted); }
+.jd-rows a:hover .jd-name { color: var(--jd-ochre); }
+@media (max-width: 640px) { .jd-rows .jd-desc { text-align: left; } .jd-rows .jd-name { font-size: var(--jd-step-2); } }
+
+/* 6. The one Private sites box */
+.jd-private { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px var(--jd-space-3); margin-top: var(--jd-space-4); padding: 26px 32px; background: var(--jd-raised); border: 1px solid var(--jd-ochre-deep); color: var(--jd-muted); text-decoration: none; }
+.jd-private strong { font-weight: 800; font-size: var(--jd-step-2); font-stretch: 112%; text-transform: uppercase; color: var(--jd-ochre); }
+
+/* 7. Reading pages */
+.jd-prose { max-width: var(--jd-measure); }
+.jd-prose p { margin: 0 0 1em; text-wrap: pretty; }
+.jd-prose h2 { margin: 1.6em 0 0.5em; font-size: var(--jd-step-2); }
+.jd-prose blockquote { margin: 1.2em 0; padding-left: var(--jd-space-3); border-left: 3px solid var(--jd-line); color: var(--jd-muted); }
+
+/* 8. Buttons (forms and games) */
+.jd-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid var(--jd-ochre); background: transparent; color: var(--jd-ink); font: 500 var(--jd-step--1)/1 var(--jd-font); cursor: pointer; }
+.jd-button--solid { background: var(--jd-ochre); color: var(--jd-ground); }
+
+/* 9. Footer */
+.jd-foot .jd-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px var(--jd-space-3); padding-block: var(--jd-space-4); font-size: var(--jd-step--1); color: var(--jd-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .jd-rows .jd-name { transition: color 0.15s; }
+}

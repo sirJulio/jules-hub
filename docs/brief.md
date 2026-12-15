@@ -29,6 +29,8 @@ Neither has a public address yet.
 - The portal, including the think tank, is private by default and invite-only. The hub only links to it.
 - 16 Nov 2026: games.jdunne.au added as a third destination, since the games are public and meant to be shared with friends rather than managed in the portal.
 
+- 15 Dec 2026: the hub takes the "Red Centre" look (dark night ground, sand text, ochre accents, wide Archivo type, contour lines). `jd.css` at the site root is the shared stylesheet every jdunne.au site will load from https://jdunne.au/jd.css; reading pages add class `jd-day` to `<html>` for the light version. The home page now lists every public section in rows, with one Private sites box and the breadcrumb bar. The old `styles.css` is no longer used by the home page.
+
 ## Open questions
 - Domain name?
 - Which address do employers and clients get: the hub, or the professional site directly?
