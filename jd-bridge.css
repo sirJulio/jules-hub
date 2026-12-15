@@ -70,3 +70,27 @@ html.jd-s-games .home { color: var(--jd-ochre) !important; }
 html.jd-s-game { --jd-font: "Archivo", "Arial", system-ui, sans-serif; --body: var(--jd-font) !important; --display: var(--jd-font) !important; }
 html.jd-s-game body { font-family: var(--jd-font); }
 html.jd-s-game :is(h1, h2) { font-stretch: 112%; }
+
+/* Activities landing and watchlist pages (the pages that share /style.css): night */
+html.jd-s-activities {
+  --paper: var(--jd-ground) !important; --card: var(--jd-raised) !important; --ink: var(--jd-ink) !important;
+  --muted: var(--jd-muted) !important; --accent: var(--jd-ochre) !important; --border: var(--jd-line) !important;
+  color-scheme: dark;
+}
+html.jd-s-activities :is(.card, .button) { border-radius: 0 !important; }
+html.jd-s-activities .card { border-color: var(--jd-line) !important; box-shadow: none !important; }
+html.jd-s-activities .eyebrow { letter-spacing: 0 !important; text-transform: none !important; font-weight: 500; color: var(--jd-ochre) !important; }
+html.jd-s-activities h2 a { color: var(--jd-ink); text-decoration: none; }
+html.jd-s-activities h2 a:hover { color: var(--jd-ochre); }
+
+/* Projects landing page: night */
+html.jd-s-projects {
+  --bg: var(--jd-ground) !important; --paper: var(--jd-raised) !important; --ink: var(--jd-ink) !important;
+  --muted: var(--jd-muted) !important; --faint: var(--jd-muted) !important; --line: var(--jd-line) !important;
+  --line-strong: var(--jd-ochre-deep) !important; --accent: var(--jd-ochre) !important; --accent-ink: var(--jd-ground) !important;
+  --deep: var(--jd-ochre) !important; --tint: var(--jd-raised) !important; --dot: var(--jd-ochre) !important;
+  --shadow: none !important; --shadow-hover: none !important;
+  color-scheme: dark;
+}
+html.jd-s-projects body :is(.brand-name, .mark, h1, h2, h3) { font-family: var(--jd-font) !important; }
+html.jd-s-projects body [class] { border-radius: 0 !important; }
