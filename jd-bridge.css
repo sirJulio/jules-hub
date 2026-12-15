@@ -52,3 +52,21 @@ html.jd-s-news :is(.crumbs, nav, .tag, .lab, details.mob) { font-family: var(--j
 html.jd-s-news .card { border-radius: 0 !important; }
 html.jd-s-news h3 { border-top-color: var(--jd-ochre-deep) !important; text-transform: uppercase; font-weight: 800; }
 html.jd-s-news nav a.on { border-left-color: var(--jd-ochre-deep); }
+
+/* Games landing page: night */
+html.jd-s-games {
+  --bg: var(--jd-ground) !important; --fg: var(--jd-ink) !important; --muted: var(--jd-muted) !important;
+  --panel: var(--jd-raised) !important; --line: var(--jd-line) !important; --accent: var(--jd-ochre) !important;
+  --display: var(--jd-font) !important; --body: var(--jd-font) !important;
+}
+html.jd-s-games :is(.tile, .tag, .art svg rect) { border-radius: 0 !important; }
+html.jd-s-games .tile { border-color: var(--jd-line); }
+html.jd-s-games a.tile:hover, html.jd-s-games a.tile:focus-visible { border-color: var(--jd-ochre-deep); box-shadow: none !important; }
+html.jd-s-games .tile.soon { border-color: var(--jd-line); }
+html.jd-s-games .body h2 { text-transform: uppercase; }
+html.jd-s-games .home { color: var(--jd-ochre) !important; }
+
+/* Each game keeps its own table colours (felt, Christmas red, paper). Only the lettering changes. */
+html.jd-s-game { --jd-font: "Archivo", "Arial", system-ui, sans-serif; --body: var(--jd-font) !important; --display: var(--jd-font) !important; }
+html.jd-s-game body { font-family: var(--jd-font); }
+html.jd-s-game :is(h1, h2) { font-stretch: 112%; }
